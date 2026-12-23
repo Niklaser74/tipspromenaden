@@ -4,7 +4,7 @@ title: Integritetspolicy
 
 # Integritetspolicy — Tipspromenaden
 
-**Senast uppdaterad:** 2026-09-25
+**Senast uppdaterad:** 2026-12-23
 
 Den här policyn beskriver hur Tipspromenaden samlar in, använder och lagrar
 personuppgifter. Den uppfyller kraven i EU:s dataskyddsförordning (GDPR).
@@ -33,7 +33,7 @@ Art. 6).
 | **Anonymt UID** (Firebase Auth) | Koppla dig till dina svar utan att kräva inloggning | Avtal (Art. 6.1.b) |
 | **Svar och poäng** | Beräkna och visa resultat | Avtal (Art. 6.1.b) |
 | **Tidsstämplar** (start/slut) | Sortera topplistan efter snabbast tid | Avtal (Art. 6.1.b) |
-| **GPS-position** (under promenad) | Avgöra när du är vid en kontrollpunkt så frågan låses upp. Lämnar **aldrig** din enhet. | Avtal (Art. 6.1.b) |
+| **GPS-position** (under promenad) | Avgöra när du är vid en kontrollpunkt så frågan låses upp. Positionen skickas **inte** till oss. Kartan hämtas däremot från en karttjänst för det område du tittar på, se §3.4. | Avtal (Art. 6.1.b) |
 | **E-post** (vid Google-inloggning) | Identifiera dig som ägare av promenader du skapar | Avtal (Art. 6.1.b) |
 | **Promenader du skapar** (titel, frågor, koordinater) | Lagra ditt innehåll så du och andra kan spela | Avtal (Art. 6.1.b) |
 | **Steg under aktiv promenad** (om du gett behörigheten "Fysisk aktivitet") | Visa antal steg i resultatet och topplistan | Samtycke (Art. 6.1.a) — du kan neka behörigheten utan att appens kärna slutar fungera |
@@ -104,10 +104,36 @@ När du låter AI skapa frågor skickas din förfrågan till **Anthropic**
 - Anthropics integritetspolicy:
   [https://www.anthropic.com/legal/privacy](https://www.anthropic.com/legal/privacy).
 
-### 3.4 Inga andra
+### 3.4 Kartor, webbplats och uppdateringar
 
-Inga andra tredjepartstjänster tar emot dina data. Stripe och Anthropic
-får bara data om du använder betaltjänsterna.
+När appen eller webbplatsen hämtar en karta, ett typsnitt eller en
+uppdatering får leverantören tekniska uppgifter som din IP-adress och
+vilken enhet eller webbläsare du använder. Vi skickar inte ditt namn, din
+e-post eller dina svar till dem.
+
+| Leverantör | Används till | När |
+|---|---|---|
+| **Cloudflare** | Drift av och skydd för tipspromenaden.app | När du besöker webbplatsen |
+| **Google Fonts** | Typsnitt på webbplatsen | När du besöker webbplatsen |
+| **Google reCAPTCHA** | Skydd mot missbruk av tjänsten | På webbplatsen, även utan inloggning |
+| **Google Maps** och **Apple Maps** | Karta och satellitbild | I appen och i webbskaparen (Apple Maps bara på iPhone och iPad) |
+| **OpenStreetMap**, **OpenTopoMap** och **Esri** | Karta, terräng och satellitbild | Beroende på vilken karta du väljer |
+| **unpkg** och **flagcdn** | Programkod till kartan och bilder på flaggor | På de webbsidor som använder dem |
+| **Expo** | Uppdateringar av appen | När appen letar efter en ny version |
+
+**Kartan och din position:** karttjänsten får veta vilket område kartan
+visar. Under en promenad följer kartan dig, så karttjänsten kan se
+ungefär var du befinner dig. Den får inte veta vad du heter eller vilken
+promenad du går.
+
+Flera av leverantörerna är amerikanska eller har servrar i hela världen,
+så uppgifterna kan behandlas utanför EU.
+
+### 3.5 Inga andra
+
+Vi säljer inga uppgifter och delar dem inte med några andra än
+leverantörerna ovan. Stripe och Anthropic får bara data om du använder
+betaltjänsterna.
 
 ## 4. Lagringstid
 
@@ -137,7 +163,7 @@ Som användare i EU/EES har du rätt att:
 
 ### 5.1 Hur du raderar din data
 
-1. **I appen:** Inställningar → Radera konto. Tar bort:
+1. **I appen:** Inställningar → Farozon → Radera konto och data. Tar bort:
    - Ditt Firebase Auth-konto
    - Promenader du skapat
    - Sessioner du startat
@@ -190,6 +216,10 @@ för att hålla dig inloggad och cacha promenader offline. Detta är
 enligt ePrivacy-direktivet. Vi använder **inga** analytics-, reklam-
 eller spårnings-cookies.
 
+Cloudflare, som driver webbplatsen, kan sätta kakan `cf_clearance` för att
+skilja besökare från automatiserad trafik. Googles reCAPTCHA kan sätta en
+egen kaka för samma ändamål.
+
 Betalningar sker på Stripes egna sidor (checkout.stripe.com och
 kundportalen). Stripe använder där egna, nödvändiga cookies för att
 genomföra betalningen och skydda mot bedrägerier. Se Stripes
@@ -215,7 +245,9 @@ EU-US Data Privacy Framework). If you use the optional paid AI features,
 Stripe handles payments (billing details, receipts; bookkeeping records
 kept 7 years under Swedish law) and Anthropic receives your AI requests
 to generate questions (without your name, email or user id; not used
-for model training). You can delete your account and data at any
+for model training). The website is served through Cloudflare, and maps,
+fonts, abuse protection and app updates come from other providers, which
+receive your IP address and, for maps, the area shown (see §3.4). You can delete your account and data at any
 time via Settings → Delete account, or by emailing
 **privacy@tipspromenaden.app**. Full GDPR rights apply. Complaints to
 [IMY (Swedish DPA)](https://www.imy.se/en/).
